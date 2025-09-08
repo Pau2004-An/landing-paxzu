@@ -1,0 +1,21 @@
+/* src/styles.scss */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
+
+:root{
+  --nav-text: #545454;    
+  --contact-color: #FF8210;
+  --max-width: 1200px;
+}
+
+*{ box-sizing:border-box; }
+body{
+  margin:0;
+  font-family: 'Open Sans', sans-serif;
+  color: #222;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}

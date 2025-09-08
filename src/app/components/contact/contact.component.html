@@ -1,0 +1,141 @@
+<section class="contact-section">
+  <div class="container contact-grid">
+    
+   <!--Formulario de contacto -->
+<div class="contact-form">
+  <h3 class="form-title">Lo asesoramos</h3>
+
+  <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="form-grid">
+
+    <!-- Nombre -->
+    <div class="form-group">
+      <label for="nombre">Nombre completo</label>
+      <input type="text" id="nombre" formControlName="nombre" placeholder="Escriba su nombre completo" />
+      <div class="error" *ngIf="isInvalid('nombre')">
+        <small *ngIf="contactForm.get('nombre')?.errors?.['required']">* Campo requerido</small>
+        <small *ngIf="contactForm.get('nombre')?.errors?.['minlength']">Mínimo 3 caracteres</small>
+      </div>
+    </div>
+
+    <!-- Correo -->
+    <div class="form-group">
+      <label for="correo">Correo electrónico</label>
+      <input type="email" id="correo" formControlName="correo" placeholder="Escriba su correo" />
+      <div class="error" *ngIf="isInvalid('correo')">
+        <small *ngIf="contactForm.get('correo')?.errors?.['required']">* Campo requerido</small>
+        <small *ngIf="contactForm.get('correo')?.errors?.['email']">Formato de correo inválido</small>
+      </div>
+    </div>
+
+    <!-- Teléfono -->
+    <div class="form-group">
+      <label for="telefono">Teléfono *</label>
+      <input type="tel" id="telefono" formControlName="telefono" placeholder="Escriba su teléfono" />
+      <div class="error" *ngIf="isInvalid('telefono')">
+        <small *ngIf="contactForm.get('telefono')?.errors?.['required']">* Campo requerido</small>
+        <small *ngIf="contactForm.get('telefono')?.errors?.['pattern']">Solo números (7-15 dígitos)</small>
+      </div>
+    </div>
+
+    <!-- Empresa -->
+    <div class="form-group">
+      <label for="empresa">Empresa</label>
+      <input type="text" id="empresa" formControlName="empresa" placeholder="Nombre de la empresa" />
+    </div>
+
+    <!-- Portafolio -->
+    <div class="form-group">
+      <label for="portafolio">Portafolio</label>
+      <select id="portafolio" formControlName="portafolio">
+        <option value="">Seleccione una opción</option>
+        <option value="industrial">Industrial</option>
+        <option value="automotriz">Automotriz</option>
+        <option value="agro">Agro</option>
+      </select>
+    </div>
+
+    <!-- Marca -->
+    <div class="form-group">
+      <label for="marca">Marca</label>
+      <select id="marca" formControlName="marca">
+        <option value="">Seleccione una marca</option>
+        <option value="marca1">Marca 1</option>
+        <option value="marca2">Marca 2</option>
+      </select>
+    </div>
+
+    <!-- Producto -->
+    <div class="form-group form-full">
+      <label for="producto">Producto</label>
+      <select id="producto" formControlName="producto">
+        <option value="">Seleccione un producto</option>
+        <option value="producto1">Producto 1</option>
+        <option value="producto2">Producto 2</option>
+      </select>
+    </div>
+
+    <!-- Solicitud -->
+    <div class="form-group form-full">
+      <label for="solicitud">Solicitud</label>
+      <textarea id="solicitud" formControlName="mensaje" rows="4" placeholder="Escriba aquí su solicitud"></textarea>
+      <div class="error" *ngIf="isInvalid('mensaje')">
+        <small *ngIf="contactForm.get('mensaje')?.errors?.['required']">* Campo requerido</small>
+        <small *ngIf="contactForm.get('mensaje')?.errors?.['minlength']">Mínimo 10 caracteres</small>
+      </div>
+    </div>
+
+    <!-- Aceptar política -->
+    <div class="form-actions form-full">
+      <label class="checkbox">
+        <input type="checkbox" formControlName="politica" />
+        Acepto la política de privacidad
+      </label>
+      <div class="error" *ngIf="isInvalid('politica')">
+        <small>* Debe aceptar la política de privacidad</small>
+      </div>
+    </div>
+
+    <!-- Botón -->
+    <div class="form-actions form-full">
+      <button type="submit" class="btn-submit" [disabled]="contactForm.invalid">Enviar</button>
+    </div>
+  </form>
+    </div>
+
+    <!--Mapa -->
+    <div class="contact-map">
+      <img src="assets/img/mapa-colombia.png" alt="Mapa de Colombia" />
+    </div>
+
+    
+    <!--Oficinas -->
+<div class="contact-offices">
+  <div class="office">
+    <h4 class="office__title">Medellín</h4>
+    <ul>
+      <li><i class="fas fa-map-marker-alt"></i> Cra 65 #30-84</li>
+      <li><i class="fas fa-phone-alt"></i> (+57) 604 4481899</li>
+      <li><i class="fas fa-envelope"></i> lidermercadeo@ayjweb.com</li>
+    </ul>
+  </div>
+
+  <div class="office">
+    <h4 class="office__title">Barranquilla</h4>
+    <ul>
+      <li><i class="fas fa-map-marker-alt"></i> Cra 65 #30-84</li>
+      <li><i class="fas fa-phone-alt"></i> (+57) 604 4481899</li>
+      <li><i class="fas fa-envelope"></i> lidermercadeo@ayjweb.com</li>
+    </ul>
+  </div>
+
+  <div class="office">
+    <h4 class="office__title">Bogotá</h4>
+    <ul>
+      <li><i class="fas fa-map-marker-alt"></i> Cra 65 #30-84</li>
+      <li><i class="fas fa-phone-alt"></i> (+57) 604 4481899</li>
+      <li><i class="fas fa-envelope"></i> lidermercadeo@ayjweb.com</li>
+    </ul>
+  </div>
+</div>
+  </div>
+</section>

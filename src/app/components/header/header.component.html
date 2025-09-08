@@ -1,0 +1,55 @@
+<header class="site-header" role="banner">
+  <div class="container header-inner">
+    <!-- NAV izquierda -->
+    <nav class="nav nav--left" aria-label="Navegación principal izquierda">
+      <ul class="nav__list">
+        <li class="nav__item">
+          <a class="nav__link" href="#">CATÁLOGO DE PRODUCTOS <span class="nav__caret">▾</span></a>
+        </li>
+        <li class="nav__item"><a class="nav__link" href="#">SERVICIOS</a></li>
+        <li class="nav__item"><a class="nav__link" href="#">MARCAS</a></li>
+      </ul>
+    </nav>
+
+    <!-- LOGO (centro)-->
+    <div class="logo" role="img" aria-label="A y J Transmissions">
+      <a href="/">
+        <img src="assets/img/logo.png" alt="A y J Transmissions" />
+      </a>
+    </div>
+
+    <!-- NAV derecha -->
+    <nav class="nav nav--right" aria-label="Navegación principal derecha">
+      <ul class="nav__list">
+        <li class="nav__item"><a class="nav__link" href="#">INDUSTRIAS</a></li>
+        <li class="nav__item"><a class="nav__link" href="#">BLOG</a></li>
+        <li class="nav__item">
+          <a class="btn btn--contact" href="#contact">CONTACTO</a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- botón movil -->
+    <button
+      class="mobile-toggle"
+      type="button"
+      (click)="toggleMobileMenu()"
+      [attr.aria-expanded]="mobileMenuOpen"
+      aria-controls="mobileMenu"
+      aria-label="Abrir menú móvil"
+    >☰</button>
+  </div>
+
+  <!-- menú móvil desplegable -->
+  <div id="mobileMenu" class="mobile-menu" [class.open]="mobileMenuOpen" role="navigation" aria-label="Menú móvil">
+    <ul class="mobile-menu__list">
+      <li><a href="#">CATÁLOGO DE PRODUCTOS</a></li>
+      <li><a href="#">SERVICIOS</a></li>
+      <li><a href="#">MARCAS</a></li>
+      <li><a href="#">INDUSTRIAS</a></li>
+      <li><a href="#">BLOG</a></li>
+      <li><a class="btn btn--contact" href="#contact">CONTACTO</a></li>
+    </ul>
+  </div>
+</header>
+

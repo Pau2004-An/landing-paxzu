@@ -1,0 +1,14 @@
+<div class="cookie-consent" *ngIf="showConsent">
+  <div class="cookie-content">
+    <div class="cookie-icon">
+      <i class="fas fa-cookie-bite"></i>
+    </div>
+    <p>
+      Usamos cookies para conocer y mejorar su experiencia de navegación 
+      de acuerdo con nuestra política de privacidad. 
+      <a href="#">Conózcala aquí</a>
+    </p>
+    <button class="accept-btn" (click)="acceptCookies()">ACEPTAR</button>
+    <button class="close-btn" (click)="closeConsent()">&times;</button>
+  </div>
+</div>

@@ -1,0 +1,229 @@
+.site-header {
+  border-bottom: 1px solid #eee;
+  background: #fff;
+  position: relative;
+  z-index: 50;
+
+  .header-inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 0;
+  }
+
+  .nav--left .nav__list {
+    gap: 40px;
+  }
+
+  .nav--right {
+    justify-self: end;
+  }
+
+  .nav--right .nav__list {
+    gap: 65px;
+  }
+  
+  .nav {
+    &__list {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+    }
+
+    &__link {
+      font-size: 16px;
+      line-height: 1;
+      font-weight: 400;
+      color: var(--nav-text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      position: relative; 
+      transition: color 0.3s ease;
+
+      &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0; 
+        width: 0%;
+        height: 2px;
+        background-color: #FF8210;
+        transition: width 0.3s ease;
+      }
+
+      &:hover {
+        color: #FF8210; 
+      }
+
+      &:hover::after {
+        width: 100%; 
+      }
+    }
+
+    &__caret {
+      font-size: 12px;
+      color: var(--nav-text);
+      opacity: 0.9;
+      margin-left: 6px;
+    }
+  }
+
+  .logo {
+    justify-self: center;
+    img {
+      display: block;
+      height: 70px;
+      width: auto;
+    }
+  }
+
+  .btn {
+    &--contact {
+      background: var(--contact-color);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 4px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    &--contact:hover,
+    &--contact:focus {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(255,130,16,0.18);
+    }
+  }
+
+  .mobile-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+  }
+}
+
+  /* ----------------RESPONSIVE------------*/
+
+  /* --- Mobile --- */
+  @media (max-width: 900px) {
+    .header-inner {
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .logo img {
+      height: 80px;
+    }
+
+    .btn--contact {
+      justify-self: center;
+      font-size: 12px;
+      padding: 8px 16px;
+    }
+
+    .nav {
+      display: none;
+    }
+
+    .mobile-toggle {
+      display: inline-flex;
+    }
+
+    /* Menú móvil desplegable */
+    .mobile-menu {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      background: #fff;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+      padding: 12px 20px;
+      z-index: 100;
+    }
+
+    .mobile-menu.open {
+      display: block;
+    }
+
+    .mobile-menu__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mobile-menu__list a {
+      color: var(--nav-text);
+      text-decoration: none;
+      font-weight: 400;
+      font-size: 14px;
+    }
+
+    .mobile-menu__list .btn--contact {
+      align-self: flex-start;
+      padding: 8px 12px;
+    }
+  }
+
+  /* --- Móviles pequeños */
+  @media (max-width: 480px) {
+    .header-inner {
+      grid-template-columns: auto auto;
+      justify-content: space-between;
+    }
+
+    .btn--contact {
+      font-size: 13px;
+      padding: 6px 12px;
+    }
+
+    .mobile-toggle {
+      width: 32px;
+      height: 32px;
+      font-size: 15px;
+      margin-left: 6px;
+    }
+  }
+
+  @media (min-width: 901px) {
+    .mobile-menu {
+      display: none !important;
+    }
+  }
+
+
+  /*Tablets */
+@media (max-width: 1024px) {
+  header .header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    padding: 0 16px;
+  }
+
+  header .logo {
+    flex-shrink: 0;
+  }
+
+  header .mobile-toggle {
+    margin-left: auto; 
+    font-size: 28px;   
+    color: #FF8210;   
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+}

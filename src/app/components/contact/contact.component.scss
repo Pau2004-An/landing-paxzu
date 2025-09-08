@@ -1,0 +1,256 @@
+.contact-section {
+  padding: 60px 0;
+  background: #f8f8f8;
+}
+
+.contact-section .contact-grid {
+  display: grid !important;
+  grid-template-columns: 48% 1fr 1fr !important;
+  gap: 40px;
+  align-items: start;
+  grid-template-areas: "form map offices";
+}
+
+.contact-form    { grid-area: form; }
+.contact-map     { grid-area: map; }
+.contact-offices { grid-area: offices; }
+
+/* tarjeta formulario */
+.contact-form {
+  background: #fff;
+  padding: 30px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.contact-section .contact-form { padding: 20px 39px !important; }
+
+.form-title {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #545454;
+}
+
+/* mapa y oficinas */
+.contact-map,
+.contact-offices {
+  padding: 20px;
+  border: none;
+}
+
+.contact-map {
+  margin-left: -80px;
+  z-index: 2;
+}
+
+.contact-offices {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 14px;
+  color: #333;
+}
+.contact-offices .office { margin-bottom: 20px; }
+
+.office__title {
+  font-weight: 700;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 17px;
+  margin-bottom: 8px;
+  position: relative;
+  padding-left: 14px;
+  color: #000;
+}
+.office__title::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: #FF8210;
+  font-size: 15px;
+}
+
+.office ul { list-style: none; padding: 0; margin: 0; }
+.office ul li {
+  margin: 4px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #747373;
+}
+.office ul li i { color: #73737380; min-width: 15px; }
+
+form.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+form.form-grid .form-group { display: flex; flex-direction: column; }
+form.form-grid .form-group label {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  margin-bottom: 6px;
+  color: #737373;
+}
+form.form-grid .form-group input,
+form.form-grid .form-group select,
+form.form-grid .form-group textarea {
+  background: #d6d5d549;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 15px;
+  font-family: 'Open Sans', sans-serif;
+  color: #999999;
+}
+form.form-grid .form-group input:focus,
+form.form-grid .form-group select:focus,
+form.form-grid .form-group textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255,130,16,0.5);
+}
+form.form-grid .form-full { grid-column: span 2; }
+
+form.form-grid .form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+form.form-grid .form-actions label.checkbox {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #333;
+}
+form.form-grid .form-actions label.checkbox input { margin-right: 8px; }
+form.form-grid .form-actions .btn-submit {
+  background: #FF8210;
+  color: #fff;
+  border: none;
+  border-radius: 2px;
+  padding: 12px 40px;
+  font-family: Helvetica, sans-serif;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+form.form-grid .form-actions .btn-submit:hover { background: #FF8210; }
+
+/*Errores formulario*/
+
+input.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched,
+textarea.ng-invalid.ng-touched {
+  border-color: #e53935;
+}
+
+.error small {
+  font-size: 12px;
+  color: #e53935;
+  margin-top: 4px;
+  display: block;
+}
+
+
+
+/* ----------------RESPONSIVE------------*/
+
+
+/* Tablet*/
+@media (max-width: 1024px) {
+  .contact-section .contact-grid {
+    grid-template-columns: 1fr !important;
+    grid-template-areas:
+      "form"
+      "map"
+      "offices";
+    gap: 30px;
+  }
+
+  .contact-map {
+    margin-left: 0 !important;
+    text-align: center;
+  }
+  .contact-map img { max-width: 100%; height: auto; }
+
+  .contact-offices { text-align: center; }
+  .office ul li { justify-content: center; }
+
+  form.form-grid { grid-template-columns: 1fr; gap: 16px; }
+  form.form-grid .form-full { grid-column: span 1; }
+
+  form.form-grid .form-actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  form.form-grid .form-actions .btn-submit { width: 100%; }
+}
+
+/*Movil */
+@media (max-width: 600px) {
+  .contact-section { padding: 40px 15px; }
+
+  .contact-form { padding: 20px; }
+  .form-title { font-size: 18px; }
+
+  .office__title { font-size: 15px; }
+  .office ul li { font-size: 13px; }
+
+  form.form-grid .form-actions label.checkbox {
+    font-size: 13px;
+    justify-content: center;
+  }
+  form.form-grid .form-actions .btn-submit {
+    font-size: 16px;
+    padding: 10px 30px;
+  }
+}
+
+
+/*  Oficinas en móvil y tablet */
+@media (max-width: 900px) {
+  .contact-offices {
+    text-align: left !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 20px 0;
+    width: 100% !important; 
+    padding-left: 0 !important;
+  }
+
+  .contact-offices .office {
+    margin-bottom: 20px;
+    text-align: center !important;
+  }
+
+.contact-offices .office__title {
+  position: relative;
+  display: inline-block;    
+  text-align: center !important;
+  padding-left: 0 !important; 
+}
+
+.contact-offices .office__title::before {
+  content: "›"; 
+  position: relative;   
+  margin-right: 6px;       
+  color: #FF8210;
+  font-size: 15px;
+}
+
+
+  .contact-offices ul,
+  .contact-offices li {
+    text-align: center !important;
+    justify-content: center !important;
+  }
+}
+
+
+  .contact-offices i {
+    color: var(--contact-color); 
+    min-width: 16px;
+  }

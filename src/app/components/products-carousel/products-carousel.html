@@ -1,0 +1,68 @@
+<section class="carousel-section">
+  <div class="container">
+    <div class="carousel-header">
+      <h2 class="carousel-title">
+        <span class="subtitle">PRODUCTOS QUE LE PUEDEN</span>
+        <br />
+        <span class="title-strong">INTERESAR</span>
+      </h2>
+      <div class="carousel-divider"></div>
+    </div>
+  </div>
+
+  <!-- Carrusel -->
+<section class="carousel-section">
+  <div class="container">
+    <div class="carousel-wrapper">
+      
+      <!-- Track que contiene los productos -->
+      <div class="carousel-track" #track (scroll)="onScroll()">
+        <div
+          class="carousel-item"
+          *ngFor="let p of products; let i = index"
+          #item
+          [class.active]="i === currentIndex"
+          (click)="goTo(i)"
+          role="listitem"
+        >
+          <img [src]="p.image" [alt]="p.alt || p.title || ('Producto ' + i)" />
+        </div>
+      </div>
+
+      <!-- Botón antes -->
+      <button
+        class="carousel-nav prev"
+        aria-label="Anterior"
+        (click)="prev()"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+          <path
+            d="M15 6 L9 12 L15 18"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+
+      <!-- Botón siguiente -->
+      <button
+        class="carousel-nav next"
+        aria-label="Siguiente"
+        (click)="next()"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+          <path
+            d="M9 6 L15 12 L9 18"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+
